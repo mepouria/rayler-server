@@ -1,0 +1,183 @@
+server:
+  port: ${SERVER_PORT:8000}
+
+
+
+spring:
+
+  application:
+    name: rayler-server
+  messages:
+    encoding: UTF-8
+    basename: messages
+  datasource:
+    url: ${RAYLER_DATABASE_URL:jdbc:postgresql://127.0.0.1:5432/rayler}
+    username: ${RAYLER_DATABASE_USERNAME:rayler}
+    password: ${RAYLER_DATABASE_PASSWORD:rayler}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${RAYLER_JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
+  mail:
+    host: ${RAYLER_SMTP_HOST:localhost}
+    port: ${RAYLER_SMTP_PORT:587}
+    username: ${RAYLER_SMTP_USERNAME:}
+    password: ${RAYLER_SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${RAYLER_SMTP_AUTH:true}
+          starttls:
+            enable: ${RAYLER_SMTP_STARTTLS:true}
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  servlet:
+    multipart:
+      max-file-size: ${RAYLER_MULTIPART_MAX_FILE_SIZE:1024MB}
+      max-request-size: ${RAYLER_MULTIPART_MAX_REQUEST_SIZE:1024MB}
+
+mira:
+  cache:
+    type: redis
+    namespace: rayler
+    redis:
+      host: ${RAYLER_REDIS_HOST:127.0.0.1}
+      port: ${RAYLER_REDIS_PORT:6379}
+      database: ${RAYLER_REDIS_DATABASE:0}
+
+  token:
+    jwt:
+      issuer: rayler
+      private-key-location: ${RAYLER_MIRA_PRIVATE_KEY_LOCATION:C:/secrets/mira-private.pem}
+      public-key-location: classpath:keys/public.pem
+      clock-skew: 30s
+      accepted-audiences: []
+
+  security:
+    token:
+      jwt:
+        enabled: true
+        ttl: 12h
+    session:
+      enabled: true
+      prefix: rayler:session
+      subject-state-prefix: rayler:subject-session-state
+      max-session: 5
+    permit-all:
+      - /v1/health
+      - /v1/auth/verification-codes
+      - /v1/auth/verification-codes/verify
+      - /v1/auth/register
+      - /v1/auth/login
+      - /v1/auth/login/2fa
+      - /v1/auth/refresh
+      - /v1/auth/password/recovery
+      - /v1/auth/password/forgot
+      - /v1/products
+      - /v1/products/**
+      - /v1/categories
+      - /v1/categories/**
+      - /v1/profiles/**
+      - /v1/community/categories
+      - /v1/community/threads
+      - /v1/community/threads/**
+      - /v1/interactions/**
+      - /media/**
+      - /v1/public/**
+      - /v1/news/**
+      - /v1/public-key
+      - /v1/license/heartbeat
+      - /v1/license/presence
+      - /v1/license/presence/offline
+      - /v1/license/deactivate
+      - /v1/license/info
+      - /v1/download/file
+      - /v1/download/setup
+      - /v1/download/setup-msi
+      - /v1/payment/callback
+      - /v1/payment/mock-callback
+      - /v1/payment/wallet-callback
+      - /v1/ads
+      - /v1/ads/**
+      - /media-assets/**
+    cors:
+      enabled: true
+      allowed-origins:
+        - ${RAYLER_WEBSITE_ORIGIN:http://localhost:5173}
+      allowed-methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+      allowed-headers: ["*"]
+      allow-credentials: true
+
+rayler:
+  download:
+    url-ttl-seconds: ${RAYLER_DOWNLOAD_URL_TTL_SECONDS:300}
+    max-package-size-mb: ${RAYLER_DOWNLOAD_MAX_PACKAGE_SIZE_MB:1024}
+  security:
+    admin-emails: ${RAYLER_ADMIN_EMAILS:}
+    owner-email: ${RAYLER_OWNER_EMAIL:}
+  sms:
+    enabled: ${RAYLER_SMS_ENABLED:true}
+    api-key: ${RAYLER_SMS_IR_API_KEY:KaV7MsDb72dfwS9IWMAK2TDyqn9arGSuzxNTWdcIll7v2d7x}
+    template-id: ${RAYLER_SMS_IR_TEMPLATE_ID:389017}
+    template-parameter-name: ${RAYLER_SMS_IR_TEMPLATE_PARAMETER:Code}
+    notification-template-id: ${RAYLER_SMS_IR_NOTIFICATION_TEMPLATE_ID:0}
+    line-number: ${RAYLER_SMS_IR_LINE_NUMBER:0}
+    notification-title-parameter: ${RAYLER_SMS_IR_NOTIFICATION_TITLE_PARAMETER:Title}
+    notification-message-parameter: ${RAYLER_SMS_IR_NOTIFICATION_MESSAGE_PARAMETER:Message}
+  otp:
+    ttl: 2m
+    length: 5
+    expose-debug-code: ${RAYLER_OTP_EXPOSE_DEBUG_CODE:false}
+  email:
+    smtp:
+      enabled: ${RAYLER_EMAIL_SMTP_ENABLED:false}
+      from: ${RAYLER_EMAIL_FROM:Rayler <no-reply@rayler.local>}
+  verification:
+    ttl: 10m
+  session:
+    ttl: 30d
+  website:
+    name: ${RAYLER_WEBSITE_NAME:Rayler}
+    support-email: ${RAYLER_SUPPORT_EMAIL:}
+    support-url: ${RAYLER_SUPPORT_URL:}
+  storage:
+    packages-dir: ${RAYLER_STORAGE_PACKAGES_DIR:./storage/packages}
+    media-dir: ${RAYLER_STORAGE_MEDIA_DIR:./storage/media}
+    assets-dir: ${RAYLER_STORAGE_ASSETS_DIR:./storage/assets}
+    max-asset-size-mb: ${RAYLER_MAX_ASSET_SIZE_MB:2048}
+  wallet:
+    min-topup-rials: ${RAYLER_WALLET_MIN_TOPUP:50000}
+    min-withdraw-rials: ${RAYLER_WALLET_MIN_WITHDRAW:100000}
+    max-image-size-mb: ${RAYLER_MAX_IMAGE_SIZE_MB:8}
+    max-intel-video-size-mb: ${RAYLER_INTEL_VIDEO_MAX_MB:512}
+    max-user-upload-size-mb: ${RAYLER_MAX_USER_UPLOAD_MB:100}
+  license:
+    jwt:
+      private-key-location: ${RAYLER_LICENSE_PRIVATE_KEY_LOCATION:}
+      public-key-location: ${RAYLER_LICENSE_PUBLIC_KEY_LOCATION:classpath:keys/license-public.pem}
+      grace-days: ${RAYLER_LICENSE_JWT_GRACE_DAYS:7}
+    trial:
+      hours: ${RAYLER_TRIAL_HOURS:24}
+      policy-version: ${RAYLER_TRIAL_POLICY_VERSION:1}
+    max-seats: ${RAYLER_MAX_LICENSE_SEATS:10}
+  payment:
+    zarinpal-enabled: ${RAYLER_ZARINPAL_ENABLED:false}
+    zarinpal-sandbox: ${RAYLER_ZARINPAL_SANDBOX:true}
+    zarinpal-merchant-id: ${RAYLER_ZARINPAL_MERCHANT_ID:}
+    callback-url: ${RAYLER_ZARINPAL_CALLBACK_URL:http://localhost:8000/v1/payment/callback}
+    mock-enabled: false
+    debug: ${RAYLER_DEBUG:false}
+    website-url: ${RAYLER_WEBSITE_URL:http://localhost:5173}
+    delivery-secret: ${RAYLER_PAYMENT_DELIVERY_SECRET:}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    ir.mira: INFO

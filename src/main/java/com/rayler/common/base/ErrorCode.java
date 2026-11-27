@@ -1,0 +1,15 @@
+package com.rayler.common.base;
+
+public enum ErrorCode {
+    ER_INTERNAL_SERVER,
+    ER_UNAUTHORIZED,
+    ER_FORBIDDEN,
+    ER_INVALID_OTP,
+    ER_COOLDOWN_OTP,
+    ER_INVALID_CREDENTIALS,
+    ER_CONFLICT,
+    ER_NOT_FOUND,
+    ER_VALIDATION,
+    ER_LICENSE,
+    ER_BAD_REQUEST
+}

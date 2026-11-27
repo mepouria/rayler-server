@@ -1,0 +1,2 @@
+package com.rayler.domain.cart; import org.springframework.data.jpa.repository.JpaRepository; import java.util.List; import java.util.Optional;
+public interface CartItemRepository extends JpaRepository<CartItem,Long>{ List<CartItem> findByCartIdOrderByCreatedAtAsc(Long cartId); Optional<CartItem> findByExternalIdAndCartId(String externalId,Long cartId); Optional<CartItem> findByCartIdAndPlanId(Long cartId,Long planId); void deleteByCartId(Long cartId); long countByCartId(Long cartId); long countByPlanIdIn(java.util.Collection<Long> planIds); }
